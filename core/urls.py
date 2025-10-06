@@ -1,7 +1,8 @@
-from django.urls import path 
+from django.urls import path
+
+from .views import IndexView
 
 
 urlpatterns = [
-    # path('/', admin.site.urls),
-    # path('', include('core.urls')),
+    path('', IndexView.as_view(), name='index'),
 ]
