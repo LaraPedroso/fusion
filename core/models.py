@@ -65,3 +65,28 @@ class Equipe(Base):
 
     def __str__(self):
         return self.nome
+    
+
+
+class Recurso(Base):
+    ICONE_CHOICES = (
+        ('lni-cog', 'Engrenagem'),
+        ('lni-laptop-phone', 'Laptop'),
+        ('lni-leaf', 'Folha'),
+        ('lni-layers', 'Design'),
+        ('lni-rocket', 'Foguete'),
+    )
+
+    nome = models.CharField('Nome', max_length=100)
+    descricao = models.TextField('Descrição', max_length=200)
+    icone = models.CharField('Icone', max_length=16, choices=ICONE_CHOICES)
+    lado = models.CharField('Lado', max_length=1, choices=(('L', 'Left'), ('R', 'Right')), default='L')
+
+    class Meta: 
+        verbose_name = 'Recurso'
+        verbose_name_plural = 'Recursos'
+
+    def __str__(self):
+        return self.nome
+    
+
